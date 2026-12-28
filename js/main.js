@@ -6,6 +6,9 @@ const heartSvg = '<svg viewBox="0 0 24 24"><use href="#heart"/></svg>';
 // Настоящие полгода: START + 6 месяцев
 const HALF_YEAR = new Date(START);
 HALF_YEAR.setMonth(HALF_YEAR.getMonth() + 6);
+const NEW_YEAR = new Date('2027-01-01T00:00:00');
+const NEW_YEAR_HEADING_END = new Date('2027-01-10T00:00:00');
+const newYearCards = document.querySelectorAll('.timeline [data-new-year]');
 
 // Пока не наступили полгода — настоящий текст подменяем случайными буквами,
 // романтическими словами из love-words.js, чтобы его нельзя было разглядеть
@@ -30,14 +33,13 @@ function plural(n, forms) {
 }
 let forceUnlock = false;
 let firstCheck = true;
-function celebrate() {
+function celebrate(colors = ['#F6C177', '#E05A7A', '#B05CC9', '#FF8FAB', '#FFE8B0'], shape = heartSvg) {
   if (reduceMotion) return;
-  const colors = ['#F6C177', '#E05A7A', '#B05CC9', '#FF8FAB', '#FFE8B0'];
   for (let i = 0; i < 60; i++) {
     const el = document.createElement('span');
     const size = 10 + Math.random() * 18;
     el.className = 'confetti';
-    el.innerHTML = heartSvg;
+    el.innerHTML = shape;
     el.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;` +
       `color:${colors[i % colors.length]};animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * 1.2}s`;
     document.body.appendChild(el);
@@ -45,6 +47,18 @@ function celebrate() {
   }
 }
 function updateLock() {
+  const newYearCard = $('newYear');
+  if (newYearCard.classList.contains('locked')) {
+    const left = NEW_YEAR - Date.now();
+    if (left <= 0 || forceUnlock) {
+      if (!firstCheck && !$('realHalfYear').classList.contains('locked')) {
+        celebrate(['#F6C177', '#A4FFBE', '#E4FFFA', '#DC686D'], newYearCard.querySelector('.final__dot').innerHTML);
+      }
+      newYearCards.forEach((card) => card.classList.remove('locked'));
+    } else {
+      updateLockNote(newYearCard, left);
+    }
+  }
   const card = $('realHalfYear');
   if (!card || !card.classList.contains('locked')) return;
   const left = HALF_YEAR - Date.now();
@@ -53,13 +67,16 @@ function updateLock() {
   if (left <= 0 || forceUnlock) {
     if (!wasFirst) celebrate(); // праздник — только если открылось на глазах
     revealSecrets();
-    $('heroHalf').classList.remove('locked');
     $('photoUs').classList.remove('locked');
+    document.querySelectorAll('.locked-section .moments__folder[inert]').forEach((folder) => { folder.inert = false; });
     document.querySelectorAll('.locked-section').forEach((sec) => sec.classList.remove('is-locked'));
     card.classList.add('unlocking');
     card.classList.remove('locked');
     return;
   }
+  updateLockNote(card, left);
+}
+function updateLockNote(card, left) {
   const total = Math.ceil(left / 60000); // всего минут, округление вверх
   const d = Math.floor(total / 1440);
   const h = Math.floor(total / 60) % 24;
@@ -72,9 +89,19 @@ function updateLock() {
   card.querySelector('.lock-note').textContent =
     `🔒 Откроется через ${parts.join(' ')}` + (d ? '' : '… совсем скоро');
 }
+const newYearDream = $('newYearDream');
 function tick() {
   updateLock();
-  let s = Math.max(0, Math.floor((Date.now() - START) / 1000));
+  const now = Date.now();
+  if (newYearDream.disabled && now >= NEW_YEAR) {
+    newYearDream.checked = true;
+    newYearDream.disabled = false;
+    newYearDream.closest('li').classList.add('plans__forever');
+  }
+  const hero = $('heroTitle');
+  const title = now >= NEW_YEAR && now < NEW_YEAR_HEADING_END ? 'И в новом году' : 'Полгода';
+  if (hero.textContent !== title) hero.textContent = title;
+  let s = Math.max(0, Math.floor((now - START) / 1000));
   $('c-days').textContent = Math.floor(s / 86400);
   $('c-hours').textContent = Math.floor(s / 3600) % 24;
   $('c-min').textContent = Math.floor(s / 60) % 60;
@@ -91,30 +118,39 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// Карточки
-document.querySelectorAll('.card').forEach((card) =>
-  card.addEventListener('click', () => card.classList.toggle('is-flipped'))
-);
-
 // Письмо: печать слетает → клапан открывается → листок вытаскивается →
 // конверт уходит → письмо разворачивается → текст печатается
 const envelope = $('envelope');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+document.querySelectorAll('.moments__open').forEach((button) => {
+  const dialog = $(button.getAttribute('aria-controls'));
+  button.addEventListener('click', async () => {
+    if (button.classList.contains('is-open')) return;
+    button.classList.add('is-open');
+    if (!reduceMotion) await wait(300);
+    dialog.showModal();
+  });
+  dialog.addEventListener('close', () => {
+    button.classList.remove('is-open');
+    button.focus({ preventScroll: true });
+  });
+});
 function typeLetter() {
   const p = $('letterText');
   const text = p.dataset.text;
   if (reduceMotion) { p.textContent = text; return; }
+  const characters = [...text];
   let i = 0;
   const t = setInterval(() => {
-    p.textContent = text.slice(0, ++i);
-    if (i >= text.length) clearInterval(t);
-  }, 36); // ~40 секунд на всё письмо
+    p.textContent += characters[i++];
+    if (i >= characters.length) clearInterval(t);
+  }, 36);
 }
 // Пока не наступили полгода — конверт заперт, вылезает смайлик
 let bubbleTimer;
 function showEnvelopeBubble() {
   const bubble = $('envBubble');
-  const mins = Math.max(1, Math.ceil((HALF_YEAR - Date.now()) / 60000));
+  const mins = Math.max(1, Math.ceil((NEW_YEAR - Date.now()) / 60000));
   const n = mins.toLocaleString('ru-RU');
   $('envBubbleText').textContent =
     `Ого, ещё ${n} ${plural(mins, ['минута', 'минуты', 'минут'])}, а ты уже спешишь почитать!`;
@@ -147,7 +183,7 @@ document.querySelectorAll('.locked-section').forEach((sec) => {
 let envelopeOpened = false;
 envelope.addEventListener('click', async () => {
   if (envelopeOpened) return;
-  if (Date.now() < HALF_YEAR && !forceUnlock) { showEnvelopeBubble(); return; }
+  if (Date.now() < NEW_YEAR && !forceUnlock) { showEnvelopeBubble(); return; }
   envelopeOpened = true;
   $('envBubble').hidden = true;
   const stage = $('envStage');
@@ -172,7 +208,7 @@ envelope.addEventListener('click', async () => {
 
 // «Любить друг друга всю жизнь!» — выполнено навсегда, снять галочку нельзя
 document.querySelectorAll('[data-forever]').forEach((box) => {
-  box.checked = true; // браузер мог восстановить старое состояние формы
+  box.checked = !box.disabled; // браузер мог восстановить старое состояние формы
   box.addEventListener('click', (e) => {
     e.preventDefault(); // галочка остаётся
     const li = box.closest('li');
@@ -186,32 +222,16 @@ document.querySelectorAll('[data-forever]').forEach((box) => {
 function spawnPetal() {
   const el = document.createElement('span');
   const size = 10 + Math.random() * 16;
-  el.className = 'petal';
-  el.innerHTML = heartSvg;
+  const month = new Date().getMonth();
+  const isWinter = month === 11 || month <= 1;
+  el.className = isWinter ? 'petal petal--snow' : 'petal';
+  el.innerHTML = isWinter ? '<svg viewBox="0 0 32 32"><use href="#snowflake"/></svg>' : heartSvg;
   el.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;animation-duration:${8 + Math.random() * 6}s`;
   document.querySelector('.petals').appendChild(el);
   el.addEventListener('animationend', () => el.remove());
+  setTimeout(spawnPetal, isWinter ? 600 : 900);
 }
-if (!reduceMotion) setInterval(spawnPetal, 900);
-
-// 2 июня: по нажатию — спираль разноцветных сердец из большой точки
-const special = document.querySelector('.timeline li.special');
-if (special) special.addEventListener('click', () => {
-  if (reduceMotion) return;
-  const r = special.getBoundingClientRect();
-  const cx = r.left - 23, cy = r.top + 2 + 31; // центр большой точки (+2px рамка сверху)
-  const colors = ['#E05A7A', '#B05CC9', '#FF8FAB', '#F4A261', '#C9184A'];
-  for (let i = 0; i < 18; i++) {
-    const el = document.createElement('span');
-    const size = 12 + Math.random() * 12;
-    el.className = 'spiral';
-    el.innerHTML = heartSvg;
-    el.style.cssText = `left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px;` +
-      `color:${colors[i % colors.length]};--a:${i * 20}deg;--d:${70 + Math.random() * 90}px;animation-delay:${i * 25}ms`;
-    document.body.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
-  }
-});
+if (!reduceMotion) spawnPetal();
 
 // Дебаг: клик по слову «начало» в финале → пароль → открыть всё скрытое
 const DEBUG_PASSWORD = '0206'; // поменять на свой
