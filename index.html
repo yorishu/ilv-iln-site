@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=UnifrakturMaguntia&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="img/logo.png">
   <script>
     // Safari/iOS не умеет SVG-фильтр (пикселизацию) на HTML-элементах — там только блюр
     (function () {
@@ -21,6 +22,9 @@
   <!-- SVG-спрайт с сердцем -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></symbol>
+    <symbol id="snowflake" viewBox="0 0 32 32">
+      <path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
   </svg>
   <!-- Фильтр пикселизации -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -58,7 +62,8 @@
       </div>
     </div>
     <p class="script">Серёжа &amp; Илона</p>
-    <h1><span class="blur-word locked" id="heroHalf" data-secret>Полгода</span><br><em>вместе</em></h1>
+    <img class="hero__logo" src="img/logo.png" width="1254" height="1254" alt="Серёжа и Илона">
+    <h1><span id="heroTitle">Полгода</span><br><em>вместе</em></h1>
     <p class="hero__date">с <time id="startDate" datetime="2026-06-02T22:30">2 июня 2026</time></p>
     <a href="#counter" class="scroll-down" aria-label="Листать вниз">
       <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -81,13 +86,25 @@
     <section class="section">
       <h2 class="reveal">Наша <span class="underline">история</span></h2>
       <ol class="timeline">
-        <li class="reveal"><time>22 апреля</time><h3>Знакомство 📱</h3><p>Первое сообщение в случайный вечер среды 😉</p></li>
-        <li class="reveal"><time>31 мая</time><h3>Колесо обозрения 🎡</h3><p>Наша первая личная встреча, в тот день я увидел твою мордочку в первый раз 😘</p></li>
-        <li class="reveal special"><span class="special__hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span><time>2 июня</time><h3><span class="grad">Мы вместе</span> 🧑🏻‍🤝‍👩🏻</h3><p>Тот самый двор, та самая лавочка</p></li>
-        <li class="reveal"><time>11 июня</time><h3>Первая ночь 🌃</h3><p>Твой диплом, наш вечер и совместная ночь <span class="soft-blur">(без пошлостей!!!)</span></p></li>
-        <li class="reveal"><time>10 августа</time><h3>Автовокзал 🚗</h3><p>Ты проводила меня к моему незабываемому опыту, через который я понял, насколько сильно я дорожу тобой</p></li>
-        <li class="reveal"><time>2 ноября</time><h3>«Полгода» 😂</h3><p>Так ждали, что отметили на месяц раньше</p></li>
-        <li class="reveal locked final" id="realHalfYear"><span class="final__dot" aria-hidden="true"><svg><use href="#heart"/></svg></span><span class="final__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lock-note" aria-live="polite"></span><time>2 декабря</time><h3 data-secret>Полгода!</h3><p data-secret>И это только начало.</p></li>
+        <li class="reveal"><time>22 апреля, 2026</time><h3>Знакомство 📱</h3><p>Первое сообщение в случайный вечер среды 😉</p></li>
+        <li class="reveal"><time>31 мая, 2026</time><h3>Колесо обозрения 🎡</h3><p>Наша первая личная встреча, в тот день я увидел твою мордочку в первый раз 😘</p></li>
+        <li class="reveal special"><time>2 июня, 2026</time><h3><span class="grad">Мы вместе</span> 🧑🏻‍🤝‍👩🏻</h3><p>Тот самый двор, та самая лавочка</p></li>
+        <li class="reveal"><time>11 июня, 2026</time><h3>Первая ночь 🌃</h3><p>Твой диплом, наш вечер и совместная ночь <span class="soft-blur">(без пошлостей!!!)</span></p></li>
+        <li class="reveal"><time>10 августа, 2026</time><h3>Автовокзал 🚗</h3><p>Ты проводила меня к моему незабываемому опыту, через который я понял, насколько сильно я дорожу тобой</p></li>
+        <li class="reveal locked" data-new-year><time>31 октября, 2026</time><h3>Первый хэллоуин вместе 🎃</h3><p>Быть вместе или пугать всех?</p></li>
+        <li class="reveal"><time>2 ноября, 2026</time><h3>«Полгода» 😂</h3><p>Так ждали, что отметили на месяц раньше</p></li>
+        <li class="reveal locked" data-new-year><time>30 ноября, 2026</time><h3>Неожиданный сюрприз 🎁</h3><p>🍣💋</p></li>
+        <li class="reveal locked final" id="realHalfYear"><span class="final__dot" aria-hidden="true"><svg><use href="#heart"/></svg></span><span class="final__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lock-note" aria-live="polite"></span><time>2 декабря, 2026</time><h3 data-secret>Полгода! 💖</h3><p data-secret>И это только начало.</p></li>
+        <li class="reveal locked timeline__retro" data-new-year><time datetime="2026-12-22">22 декабря, 2026</time><h3><em>Спасибо за всё<span class="timeline__dots" aria-hidden="true"></span></em></h3><p>Помогла мне войти во взрослую жизнь.</p></li>
+        <li class="reveal locked" data-new-year><time datetime="2026-12-25">25 декабря, 2026</time><h3>Первое рождество 🎄</h3><p>Праздник к нам приходит!</p></li>
+        <li class="reveal locked final timeline__new-year" id="newYear" data-new-year>
+          <span class="final__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6 9h3l-5 5h4l-5 5h7v3h4v-3h7l-5-5h4l-5-5h3z"/><circle cx="12" cy="7" r="1.25" fill="#ffce65"/><circle cx="10" cy="12" r="1.25" fill="#d74b62"/><circle cx="15" cy="16" r="1.25" fill="#3163bb"/></svg></span>
+          <span class="final__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lock-note" aria-live="polite"></span>
+          <time>31 декабря – 1 января, 2026–2027</time>
+          <h3>Новый год! 🎆</h3>
+          <p>Первая мечта из списка выполнена! Кто-же знает, что будет дальше?</p>
+        </li>
       </ol>
     </section>
 
@@ -98,13 +115,27 @@
         <span class="env-bubble__face" aria-hidden="true">🤭</span>
         <span class="env-bubble__text"></span>
       </div>
-      <div class="gallery">
-        <figure class="polaroid reveal"><img src="img/1.webp" alt="Илона на колесе обозрения" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>мы в небесах 💕</figcaption></figure>
-        <figure class="polaroid reveal"><img src="img/2.webp" alt="Мы в кинотеатре" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>мы в закулисье.. 😶</figcaption></figure>
-        <figure class="polaroid reveal"><img src="img/3.webp" alt="Прогулка около озера" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>прогулка около озера была 28 июля! 😯🤩</figcaption></figure>
-        <figure class="polaroid polaroid--small reveal"><img src="img/4.webp" alt="Граффити-туалет" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>летали на паутине с полным погружением (а туалет-то реально красивый хехехе) 😮</figcaption></figure>
-        <figure class="polaroid reveal"><img src="img/5.webp" alt="Наше селфи" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>наш первый Хеллоуин! 👻</figcaption></figure>
-        <figure class="polaroid polaroid--dark locked reveal" id="photoUs"><img src="img/6.webp" alt="Мы — рисунок" width="1000" height="1000" loading="lazy" decoding="async"><figcaption><span class="gothic"><em data-secret>us</em></span></figcaption></figure>
+      <div class="moments">
+        <div class="moments__placeholder">Новые моменты скоро появятся</div>
+        <div class="moments__folder" inert>
+          <button type="button" class="moments__open" aria-haspopup="dialog" aria-controls="momentsHistory">
+            <span class="moments__envelope" aria-hidden="true"></span>Наша история
+          </button>
+          <dialog class="moments__dialog" id="momentsHistory" aria-labelledby="momentsHistoryTitle">
+            <div class="moments__dialog-header">
+              <h3 id="momentsHistoryTitle">Наша история</h3>
+              <form method="dialog"><button type="submit" aria-label="Закрыть" autofocus>×</button></form>
+            </div>
+            <div class="gallery">
+              <figure class="polaroid polaroid--dark locked reveal" id="photoUs"><img src="img/6.webp" alt="Мы — рисунок" width="1000" height="1000" loading="lazy" decoding="async"><figcaption><span class="gothic"><em data-secret>us</em></span></figcaption></figure>
+              <figure class="polaroid reveal"><img src="img/5.webp" alt="Наше селфи" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>наш первый Хеллоуин! 👻</figcaption></figure>
+              <figure class="polaroid polaroid--small reveal"><img src="img/4.webp" alt="Граффити-туалет" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>летали на паутине с полным погружением (а туалет-то реально красивый хехехе) 😮</figcaption></figure>
+              <figure class="polaroid reveal"><img src="img/3.webp" alt="Прогулка около озера" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>прогулка около озера была 28 июля! 😯🤩</figcaption></figure>
+              <figure class="polaroid reveal"><img src="img/2.webp" alt="Мы в кинотеатре" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>мы в закулисье.. 😶</figcaption></figure>
+              <figure class="polaroid reveal"><img src="img/1.webp" alt="Илона на колесе обозрения" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>мы в небесах 💕</figcaption></figure>
+            </div>
+          </dialog>
+        </div>
       </div>
     </section>
 
@@ -115,14 +146,27 @@
         <span class="env-bubble__face" aria-hidden="true">🤭</span>
         <span class="env-bubble__text"></span>
       </div>
-      <p class="hint reveal">нажми на карточку</p>
-      <div class="cards">
-        <button class="card reveal"><span class="card__front"><svg><use href="#heart"/></svg></span><span class="card__back"><span class="card__text">за твои прекрасные глаза 👀</span></span></button>
-        <button class="card reveal"><span class="card__front"><svg><use href="#heart"/></svg></span><span class="card__back"><span class="card__text">за твоё тепло и заботу 🔥</span></span></button>
-        <button class="card reveal"><span class="card__front"><svg><use href="#heart"/></svg></span><span class="card__back"><span class="card__text">за всё то время, что мы провели вместе 🧑🏻‍🤝‍👩🏻</span></span></button>
-        <button class="card reveal"><span class="card__front"><svg><use href="#heart"/></svg></span><span class="card__back"><span class="card__text">за твоё прекрасное чувство юмора (●'◡'●)</span></span></button>
-        <button class="card reveal"><span class="card__front"><svg><use href="#heart"/></svg></span><span class="card__back"><span class="card__text">за твою <em class="spaced">незабываемую</em> улыбку!</span></span></button>
-        <button class="card card--gold reveal"><span class="card__front"><svg><use href="#heart"/></svg></span><span class="card__back"><span class="card__text">за то, что ты рядом со мной 😽</span></span></button>
+      <div class="moments">
+        <div class="moments__placeholder">Новые причины скоро появятся</div>
+        <div class="moments__folder" inert>
+          <button type="button" class="moments__open" aria-haspopup="dialog" aria-controls="firstReasons">
+            <span class="moments__envelope" aria-hidden="true"></span>Первопричины
+          </button>
+          <dialog class="moments__dialog" id="firstReasons" aria-labelledby="firstReasonsTitle">
+            <div class="moments__dialog-header">
+              <h3 id="firstReasonsTitle">Первопричины</h3>
+              <form method="dialog"><button type="submit" aria-label="Закрыть" autofocus>×</button></form>
+            </div>
+            <ul class="cards">
+              <li>за то, что ты рядом со мной 😽</li>
+              <li>за твою <em class="spaced">незабываемую</em> улыбку!</li>
+              <li>за твоё прекрасное чувство юмора (●'◡'●)</li>
+              <li>за всё то время, что мы провели вместе 🧑🏻‍🤝‍👩🏻</li>
+              <li>за твоё тепло и заботу 🔥</li>
+              <li>за твои прекрасные глаза 👀</li>
+            </ul>
+          </dialog>
+        </div>
       </div>
     </section>
 
@@ -133,18 +177,26 @@
         <button class="env" id="envelope" aria-label="Открыть письмо">
           <span class="env__back"></span>
           <span class="env__paper" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="env__pocket"></span>
+          <span class="env__pocket" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#snowflake"/></svg><svg viewBox="0 0 32 32"><use href="#snowflake"/></svg></span>
           <span class="env__flap"></span>
-          <span class="env__seal"><svg><use href="#heart"/></svg></span>
+          <span class="env__seal" aria-hidden="true"><svg><use href="#snowflake"/></svg></span>
         </button>
         <div class="env-bubble" id="envBubble" role="status" aria-live="polite" hidden>
-          <span class="env-bubble__face" aria-hidden="true">🤭</span>
+          <span class="env-bubble__face" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path id="envelope-snowflake-axis" d="M16 2.5v9m0 9v9m-3.5-24 3.5 3 3.5-3m-7 21 3.5-3 3.5 3"/>
+              <use href="#envelope-snowflake-axis" transform="rotate(60 16 16)"/>
+              <use href="#envelope-snowflake-axis" transform="rotate(120 16 16)"/>
+              <path d="m16 11.5 3.9 2.25v4.5L16 20.5l-3.9-2.25v-4.5z" fill="#ccece9"/>
+            </svg>
+          </span>
           <span class="env-bubble__text" id="envBubbleText"></span>
         </div>
         <p class="hint">нажми на конверт</p>
       </div>
       <div class="letter" id="letter" hidden>
-        <p id="letterText" data-text="Лон, нет, не так, любовь моя(!!!), сегодня наконец-то наступил этот день, да, именно сегодня (хехехе), а не в ноябре! Нам с тобой стукнуло уже полгода, прям по-настоящему! Вот так вот, веришь? Я лично не верю, да и в ноябре не верил, ведь время рядом с тобой идёт настолько быстро, насколько я даже представить себе не мог. Я никогда не думал, что могу испытывать настолько большие чувства, к настолько маленькому человечку (хехехе), ну ладно, если без шуток, то реально, я не то что от тебя без ума, я, можно так сказать, зависим от тебя. От твоих глаз, от твоих губ, от твоей улыбки, от твоего голоса и от тебя в целом! Эти полгода дали мне понять, насколько сильно жизнь становится лучше, когда рядышком есть такой любимый человечек, когда от твоего голоса мне становится лучше, когда мне плохо, да и вообще, ты просто своим присутствием делаешь мою жизнь намного ярче и лучше. А вообще, вообще, когда дочитаешь, посмотри на меня, и дай мне закончить лично, я просто думаю, да и всегда думал, что живая речь намного живее и искреннее, чем все вот эти сообщения и т. д. Ну, в общем, смотри ты на меня уже, любимка &lt;3"></p>
+        <svg class="letter__stamp" aria-hidden="true"><use href="#snowflake"/></svg>
+        <p id="letterText" data-text="я попозже напишу 😛"></p>
       </div>
     </section>
 
@@ -157,7 +209,7 @@
       </div>
       <ul class="plans reveal">
         <li><label><input type="checkbox"> Поехать к морю</label></li>
-        <li><label><input type="checkbox"> Встретить Новый год вместе</label></li>
+        <li><label><input type="checkbox" id="newYearDream" data-forever autocomplete="off" disabled> Встретить Новый год вместе</label></li>
         <li class="plans__forever"><label><input type="checkbox" checked data-forever autocomplete="off"> Любить друг друга всю жизнь!</label></li>
       </ul>
     </section>
