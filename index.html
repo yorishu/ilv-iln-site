@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=UnifrakturMaguntia&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=player-no-hint">
   <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="apple-touch-icon" href="img/logo.png">
   <script>
@@ -57,10 +57,6 @@
         <svg viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM16 6h2v12h-2z" fill="currentColor"/></svg>
       </button>
       <audio id="audio" preload="none"></audio>
-      <div class="player__hint" id="playerHint" role="status" hidden>
-        Нажми на пластинку, чтобы включить нашу песню 🎵
-        <button class="player__hint-close" id="playerHintClose" aria-label="Закрыть подсказку">×</button>
-      </div>
     </div>
     <p class="script">Серёжа &amp; Илона</p>
     <img class="hero__logo" src="img/logo.png" width="1254" height="1254" alt="Серёжа и Илона">
@@ -117,7 +113,20 @@
         <span class="env-bubble__text"></span>
       </div>
       <div class="moments">
-        <div class="moments__placeholder">Новые моменты скоро появятся</div>
+        <div class="holiday-moments">
+          <div class="env-bubble env-bubble--winter env-bubble--above" id="holidayMomentsBubble" role="status" aria-live="polite" hidden>
+            <span class="env-bubble__face" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#snowflake"/></svg></span>
+            <span class="env-bubble__text"></span>
+          </div>
+          <button type="button" class="holiday-moments__lock" id="holidayMomentsLock" aria-label="Узнать, когда откроются новые фотографии" aria-controls="holidayMomentsGallery"></button>
+          <div class="gallery gallery--holiday" id="holidayMomentsGallery" inert>
+            <figure class="polaroid reveal"><img src="img/holiday/4.webp" alt="Поцелуй" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>наш с тобой скарлетт</figcaption></figure>
+            <figure class="polaroid reveal"><img src="img/holiday/1.webp" alt="Коробка роллов рядом с ноутбуком" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>тот самый крайне неожиданный вечер!</figcaption></figure>
+            <figure class="polaroid reveal"><img src="img/holiday/5.webp" alt="Именинный торт со свечами в форме числа 20" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>лучший подарок, от самой лучшей девочки!</figcaption></figure>
+            <figure class="polaroid reveal"><img src="img/holiday/2.webp" alt="Две пары коньков" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>совместное катание вышло крайне крутым!</figcaption></figure>
+            <figure class="polaroid reveal"><img src="img/holiday/3.webp" alt="Наше отражение в красном ёлочном шаре" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>рождество с тобой ощущется реально праздничным</figcaption></figure>
+          </div>
+        </div>
         <div class="moments__folder" inert>
           <button type="button" class="moments__open" aria-haspopup="dialog" aria-controls="momentsHistory">
             <span class="moments__envelope" aria-hidden="true"></span>Наша история
@@ -148,7 +157,30 @@
         <span class="env-bubble__text"></span>
       </div>
       <div class="moments">
-        <div class="moments__placeholder">Новые причины скоро появятся</div>
+        <div class="env-bubble env-bubble--winter env-bubble--above" id="holidayReasonsBubble" role="status" aria-live="polite" hidden>
+          <span class="env-bubble__face" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#snowflake"/></svg></span>
+          <span class="env-bubble__text"></span>
+        </div>
+        <ul class="holiday-reasons" inert>
+          <li>
+            <button type="button" class="holiday-reasons__card is-next" aria-expanded="false" aria-label="Первая новогодняя причина" aria-controls="holidayReasonOne">
+              <span class="holiday-reasons__front" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></span>
+              <span class="holiday-reasons__back" id="holidayReasonOne">за то, что ты была со мной весь этот год!</span>
+            </button>
+          </li>
+          <li class="holiday-reasons__mandarins">
+            <button type="button" class="holiday-reasons__card" aria-expanded="false" aria-label="Вторая новогодняя причина" aria-controls="holidayReasonTwo" autocomplete="off" disabled>
+              <span class="holiday-reasons__front" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="currentColor"/><path d="M12 6c0-3 3-5 7-5-1 4-4 6-7 5Z" fill="#477756"/></svg></span>
+              <span class="holiday-reasons__back" id="holidayReasonTwo">за мандаринки, которыми ты кормила меня с рук (хехе)</span>
+            </button>
+          </li>
+          <li class="holiday-reasons__featured">
+            <button type="button" class="holiday-reasons__card" aria-expanded="false" aria-label="Третья новогодняя причина" aria-controls="holidayReasonThree" autocomplete="off" disabled>
+              <span class="holiday-reasons__front" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#snowflake"/></svg></span>
+              <span class="holiday-reasons__back" id="holidayReasonThree"><span>за то, что <em><u>даже в самую суровую зимнюю стужу ты не отпускала моих рук</u></em></span></span>
+            </button>
+          </li>
+        </ul>
         <div class="moments__folder" inert>
           <button type="button" class="moments__open" aria-haspopup="dialog" aria-controls="firstReasons">
             <span class="moments__envelope" aria-hidden="true"></span>Первопричины
@@ -182,7 +214,7 @@
           <span class="env__flap"></span>
           <span class="env__seal" aria-hidden="true"><svg><use href="#snowflake"/></svg></span>
         </button>
-        <div class="env-bubble" id="envBubble" role="status" aria-live="polite" hidden>
+        <div class="env-bubble env-bubble--winter" id="envBubble" role="status" aria-live="polite" hidden>
           <span class="env-bubble__face" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path id="envelope-snowflake-axis" d="M16 2.5v9m0 9v9m-3.5-24 3.5 3 3.5-3m-7 21 3.5-3 3.5 3"/>
@@ -191,13 +223,13 @@
               <path d="m16 11.5 3.9 2.25v4.5L16 20.5l-3.9-2.25v-4.5z" fill="#ccece9"/>
             </svg>
           </span>
-          <span class="env-bubble__text" id="envBubbleText"></span>
+          <span class="env-bubble__text"></span>
         </div>
         <p class="hint">нажми на конверт</p>
       </div>
       <div class="letter" id="letter" hidden>
         <svg class="letter__stamp" aria-hidden="true"><use href="#snowflake"/></svg>
-        <p id="letterText" data-text="я попозже напишу 😛"></p>
+        <p id="letterText" data-text="ну чтооо, с новым годом, получается тебя лонь!! 💋&#10;&#10;я тут подумал, что когда вспоминаю этот год, мне первым делом вспоминается как мы много ходили (для меня это реально много, поверь хпхп) в кино, а конкретно на человека-паука, потом пошли гулять и можно было вообще никуда не торопиться. мне тогда было так хорошо, я еще потом лежал и думал блин, как же классно, что у меня есть ты. я вообще люблю с тобой вот так время проводить, когда можно хоть весь вечер проболтать, хоть просто прижаться и лежать. а когда ты мне с утра волосы гладишь, я ваще таю, ну так, по секрету!&#10;&#10;спасибо тебе за все твои гсочки, за то что спрашиваешь как я и слушаешь когда я начинаю тебе че-то рассказывать и в итоге ухожу вообще куда-то не туда хехе. я сам обожаю слушать как у тебя день прошел, даже если ты говоришь что ничего интересного не было. мне всё равно интересно, лон. и бывает мы только разъехались, а я уже думаю блин, я бы еще с тобой посидел. ну или хотя бы еще раз обнял, а потом еще раз (и вот тогда может быть отпустил бы, но это врядли)&#10;&#10;пускай в новом году у тебя всё получается, особенно то, чего ты сама прям очень хочешь. чтоб было побольше дней, когда ты проснулась выспавшаяся, ничего не болит, никто не долбит мозг и можно спокойно кайфовать. а если день какой-то дурацкий, я приду к тебе, будем вместе возмущаться, я тебя обниму и поцелую, вот. и пожалуйста помни что ты у меня умничка большая, даже когда сама в этом сомневаешься. я в тебя верю капец как ❤️&#10;&#10;а нам я желаю еще побольше прогулочек и таких вечеров, когда мы собирались просто чето сделать, а потом уже ой, сколько времени. и чтоб я мог почаще перехватывать тебя на обнимашки просто потому что ты мимо прошла и вообще как тут удержаться&#10;&#10;очень рад что встречаю этот год с тобой, солнышко мое. я тебя очень очень сильно люблю, я всегда хочу быть с тобой, да и просто обожаю тебя, кис. 💝"></p>
       </div>
     </section>
 
@@ -219,11 +251,11 @@
   <!-- 8. Финал -->
   <footer class="finale">
     <button class="big-heart" id="bigHeart" aria-label="Нажми на сердце"><svg><use href="#heart"/></svg></button>
-    <p class="script">Это только <span id="debugUnlock" class="debug-word">начало</span></p>
+    <p class="script">А что же будет <span id="debugUnlock" class="debug-word">дальше</span>?</p>
   </footer>
 
-  <script src="music/playlist.js"></script>
+  <script src="music/playlist.js?v=2"></script>
   <script src="js/love-words.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=player-no-hint"></script>
 </body>
 </html>

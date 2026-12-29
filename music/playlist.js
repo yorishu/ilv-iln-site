@@ -1,27 +1,33 @@
 // Сгенерировано scripts/build_playlist.py — не править вручную
 window.PLAYLIST = [
   {
-    "src": "music/3. CUPSIZE - целую тебя.mp3",
-    "title": "целую тебя",
-    "artist": "CUPSIZE",
-    "cover": "music/covers/3. CUPSIZE - целую тебя.webp"
+    "src": "music/01. Я тебя никогда не отдам мусорам.mp3",
+    "title": "Я тебя никогда не отдам мусорам",
+    "artist": "GSPD",
+    "cover": "music/covers/01. Я тебя никогда не отдам мусорам.webp"
   },
   {
-    "src": "music/06. CUPSIZE - твои поцелуи.mp3",
-    "title": "твои поцелуи",
-    "artist": "CUPSIZE",
-    "cover": "music/covers/06. CUPSIZE - твои поцелуи.webp"
+    "src": "music/02. Ты лети.mp3",
+    "title": "Ты лети",
+    "artist": "BUINAGOLOVUSHKA",
+    "cover": "music/covers/02. Ты лети.webp"
   },
   {
-    "src": "music/10. CUPSIZE - больше, чем творчество.mp3",
-    "title": "больше, чем творчество",
-    "artist": "CUPSIZE",
-    "cover": "music/covers/10. CUPSIZE - больше, чем творчество.webp"
+    "src": "music/03. huzzy b - 12 шагов.mp3",
+    "title": "12 шагов",
+    "artist": "huzzy b",
+    "cover": "music/covers/03. huzzy b - 12 шагов.webp"
   },
   {
-    "src": "music/13. CUPSIZE - я без ума от тебя.mp3",
-    "title": "я без ума от тебя",
-    "artist": "CUPSIZE",
-    "cover": "music/covers/13. CUPSIZE - я без ума от тебя.webp"
+    "src": "music/04. right here (feat. horse head).mp3",
+    "title": "right here (feat. horse head)",
+    "artist": "Lil Peep",
+    "cover": "music/covers/04. right here (feat. horse head).webp"
+  },
+  {
+    "src": "music/05. Кишлак - Танцуй (intro).mp3",
+    "title": "Танцуй (intro)",
+    "artist": "Кишлак",
+    "cover": "music/covers/05. Кишлак - Танцуй (intro).webp"
   }
 ];
