@@ -1,7 +1,9 @@
 // Дата начала отношений — поменять на настоящую
 const START = new Date('2026-06-02T22:30:00');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('copy', (event) => event.preventDefault());
 const heartSvg = '<svg viewBox="0 0 24 24"><use href="#heart"/></svg>';
+const snowflakeSvg = '<svg viewBox="0 0 32 32"><use href="#snowflake"/></svg>';
 
 // Настоящие полгода: START + 6 месяцев
 const HALF_YEAR = new Date(START);
@@ -32,6 +34,7 @@ function plural(n, forms) {
   return forms[m10 === 1 && m100 !== 11 ? 0 : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 1 : 2];
 }
 let forceUnlock = false;
+const newYearLocked = () => Date.now() < NEW_YEAR && !forceUnlock;
 let firstCheck = true;
 function celebrate(colors = ['#F6C177', '#E05A7A', '#B05CC9', '#FF8FAB', '#FFE8B0'], shape = heartSvg) {
   if (reduceMotion) return;
@@ -55,6 +58,9 @@ function updateLock() {
         celebrate(['#F6C177', '#A4FFBE', '#E4FFFA', '#DC686D'], newYearCard.querySelector('.final__dot').innerHTML);
       }
       newYearCards.forEach((card) => card.classList.remove('locked'));
+      $('holidayMomentsGallery').inert = false;
+      $('holidayMomentsLock').hidden = true;
+      $('holidayMomentsBubble').hidden = true;
     } else {
       updateLockNote(newYearCard, left);
     }
@@ -68,7 +74,7 @@ function updateLock() {
     if (!wasFirst) celebrate(); // праздник — только если открылось на глазах
     revealSecrets();
     $('photoUs').classList.remove('locked');
-    document.querySelectorAll('.locked-section .moments__folder[inert]').forEach((folder) => { folder.inert = false; });
+    document.querySelectorAll('.locked-section :is(.moments__folder, .holiday-reasons)[inert]').forEach((element) => { element.inert = false; });
     document.querySelectorAll('.locked-section').forEach((sec) => sec.classList.remove('is-locked'));
     card.classList.add('unlocking');
     card.classList.remove('locked');
@@ -122,6 +128,38 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 // конверт уходит → письмо разворачивается → текст печатается
 const envelope = $('envelope');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const holidayReasonCards = document.querySelectorAll('.holiday-reasons__card');
+holidayReasonCards.forEach((card, index) => {
+  card.addEventListener('click', () => {
+    if (card.disabled) return;
+    if (newYearLocked()) {
+      showNewYearBubble(card, $('holidayReasonsBubble'), 'открыть');
+      return;
+    }
+    const opening = card.getAttribute('aria-expanded') === 'false';
+    card.setAttribute('aria-expanded', opening);
+    if (opening) {
+      card.setAttribute('aria-describedby', card.getAttribute('aria-controls'));
+      card.classList.remove('is-next');
+      const next = holidayReasonCards[index + 1];
+      if (next?.disabled) {
+        next.disabled = false;
+        next.classList.add('is-next');
+      }
+    } else {
+      card.removeAttribute('aria-describedby');
+    }
+
+    card.querySelector('.holiday-reasons__snow')?.remove();
+    if (!opening || reduceMotion) return;
+    const snow = document.createElement('span');
+    snow.className = 'holiday-reasons__snow';
+    snow.setAttribute('aria-hidden', 'true');
+    snow.innerHTML = snowflakeSvg.repeat(3);
+    snow.addEventListener('animationend', () => snow.remove(), { once: true });
+    card.append(snow);
+  });
+});
 document.querySelectorAll('.moments__open').forEach((button) => {
   const dialog = $(button.getAttribute('aria-controls'));
   button.addEventListener('click', async () => {
@@ -147,23 +185,25 @@ function typeLetter() {
   }, 36);
 }
 // Пока не наступили полгода — конверт заперт, вылезает смайлик
-let bubbleTimer;
-function showEnvelopeBubble() {
-  const bubble = $('envBubble');
+const newYearBubbleTimers = new WeakMap();
+function showNewYearBubble(trigger, bubble, action) {
   const mins = Math.max(1, Math.ceil((NEW_YEAR - Date.now()) / 60000));
   const n = mins.toLocaleString('ru-RU');
-  $('envBubbleText').textContent =
-    `Ого, ещё ${n} ${plural(mins, ['минута', 'минуты', 'минут'])}, а ты уже спешишь почитать!`;
+  bubble.querySelector('.env-bubble__text').textContent =
+    `Ого, ещё ${n} ${plural(mins, ['минута', 'минуты', 'минут'])}, а ты уже спешишь ${action}!`;
   bubble.hidden = false;
   bubble.classList.remove('is-pop');
   void bubble.offsetWidth; // перезапуск анимации при повторном нажатии
   bubble.classList.add('is-pop');
-  envelope.classList.remove('is-shake');
-  void envelope.offsetWidth;
-  envelope.classList.add('is-shake');
-  clearTimeout(bubbleTimer);
-  bubbleTimer = setTimeout(() => { bubble.hidden = true; }, 3500);
+  trigger.classList.remove('is-shake');
+  void trigger.offsetWidth;
+  trigger.classList.add('is-shake');
+  clearTimeout(newYearBubbleTimers.get(bubble));
+  newYearBubbleTimers.set(bubble, setTimeout(() => { bubble.hidden = true; }, 3500));
 }
+$('holidayMomentsLock').addEventListener('click', (event) => {
+  if (newYearLocked()) showNewYearBubble(event.currentTarget, $('holidayMomentsBubble'), 'посмотреть');
+});
 // Разделы «Наши моменты», «За что я тебя люблю», «Наши мечты» — до полгода закрыты
 document.querySelectorAll('.locked-section').forEach((sec) => {
   const bubble = sec.querySelector('.lock-bubble');
@@ -183,7 +223,7 @@ document.querySelectorAll('.locked-section').forEach((sec) => {
 let envelopeOpened = false;
 envelope.addEventListener('click', async () => {
   if (envelopeOpened) return;
-  if (Date.now() < NEW_YEAR && !forceUnlock) { showEnvelopeBubble(); return; }
+  if (newYearLocked()) { showNewYearBubble(envelope, $('envBubble'), 'почитать'); return; }
   envelopeOpened = true;
   $('envBubble').hidden = true;
   const stage = $('envStage');
@@ -225,7 +265,7 @@ function spawnPetal() {
   const month = new Date().getMonth();
   const isWinter = month === 11 || month <= 1;
   el.className = isWinter ? 'petal petal--snow' : 'petal';
-  el.innerHTML = isWinter ? '<svg viewBox="0 0 32 32"><use href="#snowflake"/></svg>' : heartSvg;
+  el.innerHTML = isWinter ? snowflakeSvg : heartSvg;
   el.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;animation-duration:${8 + Math.random() * 6}s`;
   document.querySelector('.petals').appendChild(el);
   el.addEventListener('animationend', () => el.remove());
@@ -344,16 +384,4 @@ $('bigHeart').addEventListener('click', (ev) => {
   $('nextBtn').hidden = tracks.length < 2;
   load(0);
   player.hidden = false;
-
-  // Подсказка: появляется через 2 с, пропадает после включения, по крестику или через 12 с
-  const hint = $('playerHint');
-  const hideHint = () => { hint.hidden = true; clearTimeout(hintTimer); };
-  let hintTimer;
-  setTimeout(() => {
-    if (!audio.paused) return;
-    hint.hidden = false;
-    hintTimer = setTimeout(hideHint, 12000);
-  }, 2000);
-  audio.addEventListener('play', hideHint);
-  $('playerHintClose').addEventListener('click', hideHint);
 })();
